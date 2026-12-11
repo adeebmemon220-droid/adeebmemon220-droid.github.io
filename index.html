@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Keeps search engines from listing this page. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Happy Birthday ♥</title>
+  <meta name="description" content="Something I made for you.">
+  <!-- What shows up when you send the link in a chat app. -->
+  <meta property="og:title" content="Happy Birthday ♥">
+  <meta property="og:description" content="Something I made for you.">
+  <meta name="theme-color" content="#fbf5ee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237a1f3d' d='M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.65-9.5 9-9.5 9z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.65-9.5 9-9.5 9z"/></symbol>
+  </svg>
+
+  <!-- Opening envelope -->
+  <div class="intro" id="intro">
+    <p class="intro-to">for <span class="js-her-name">you</span></p>
+    <button class="env-btn" id="intro-env" type="button" aria-label="Open the envelope">
+      <span class="env env--big">
+        <span class="env-paper"><span class="env-paper-text">Happy<br>Birthday</span></span>
+        <span class="env-pocket"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span>
+      </span>
+    </button>
+    <p class="intro-hint">tap to open</p>
+  </div>
+
+  <main id="site">
+
+    <header class="hero">
+      <div class="hero-hearts" id="hero-hearts" aria-hidden="true"></div>
+      <p class="eyebrow hero-in" id="hero-date" style="--d:.1s"></p>
+      <h1 class="hero-title hero-in" style="--d:.3s">
+        <span class="hero-hb">Happy Birthday,</span>
+        <span class="hero-name js-her-name"></span>
+      </h1>
+      <p class="hero-sub hero-in" id="hero-sub" style="--d:.7s"></p>
+      <p class="together hero-in" id="together" style="--d:1s" hidden>
+        <span class="together-num" id="together-num">0</span>
+        <span class="together-label" id="together-label"></span>
+      </p>
+      <a class="scroll-cue hero-in" href="#story" style="--d:1.4s">
+        <span>scroll</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </header>
+
+    <!-- The story chapters are built here from content.js -->
+    <div id="story"></div>
+
+    <section class="chapter" id="pictures">
+      <div class="wrap">
+        <header class="chapter-head reveal">
+          <p class="eyebrow">Memories</p>
+          <h2 id="pictures-title"></h2>
+          <p class="chapter-intro" id="pictures-intro"></p>
+        </header>
+        <div class="pics" id="pics"></div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--tint" id="letters">
+      <div class="wrap">
+        <header class="chapter-head reveal">
+          <p class="eyebrow">Letters</p>
+          <h2 id="letters-title"></h2>
+          <p class="chapter-intro" id="letters-intro"></p>
+        </header>
+        <div class="letters-grid" id="letters-grid"></div>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="finale-inner">
+        <header class="chapter-head reveal">
+          <p class="eyebrow">Finally</p>
+          <h2 id="finale-title"></h2>
+        </header>
+        <div class="finale-text" id="finale-text"></div>
+        <p class="signature reveal">
+          <span class="sig-off" id="sig-off"></span>
+          <span class="sig-name" id="sig-name"></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="wish" id="wish">
+      <p class="eyebrow reveal">before you go</p>
+      <h2 class="reveal" id="wish-title"></h2>
+      <button class="cake reveal" id="cake" type="button" aria-label="Blow out the candles">
+        <span class="candles">
+          <span class="candle"><span class="flame"></span></span>
+          <span class="candle"><span class="flame"></span></span>
+          <span class="candle"><span class="flame"></span></span>
+        </span>
+        <span class="cake-icing"></span>
+        <span class="cake-body"></span>
+        <span class="cake-plate"></span>
+      </button>
+      <p class="wish-hint" id="wish-hint">tap the cake to blow out the candles</p>
+      <p class="wish-done" id="wish-done" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">made with love, for <span class="js-her-name"></span></footer>
+  </main>
+
+  <!-- Letter reader -->
+  <div class="modal" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <button class="modal-close" type="button" data-close aria-label="Close letter">&times;</button>
+    <article class="paper" id="paper">
+      <p class="paper-date" id="lm-date"></p>
+      <h3 class="paper-title" id="lm-title"></h3>
+      <div class="paper-body" id="lm-body"></div>
+      <nav class="paper-nav" aria-label="Letters">
+        <button type="button" id="lm-prev">&larr; previous</button>
+        <span class="paper-count" id="lm-count"></span>
+        <button type="button" id="lm-next">next &rarr;</button>
+      </nav>
+    </article>
+  </div>
+
+  <!-- Photo viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+    <button class="modal-close lb-close" type="button" aria-label="Close photo">&times;</button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+  </div>
+
+  <button class="music" id="music" type="button" aria-label="Play music" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+  <audio id="audio" loop preload="none"></audio>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
